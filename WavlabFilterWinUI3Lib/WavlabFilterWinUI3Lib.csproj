@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFrameworks>net6.0;net7.0;net8.0;net9.0</TargetFrameworks>
     <RootNamespace>WavlabFilterWinUI3Lib</RootNamespace>
     <RuntimeIdentifiers>win-x86;win-x64</RuntimeIdentifiers>
 	  <UseWinUI>true</UseWinUI>
