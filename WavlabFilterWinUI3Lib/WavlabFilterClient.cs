@@ -1,7 +1,8 @@
-using Newtonsoft.Json;
 using System;
 using System.Net.Http;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
+using System.Text.Json;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -22,7 +23,7 @@ namespace WavlabFilterWinUI3Lib
                 Method = HttpMethod.Post,
                 RequestUri = new Uri($"http://localhost:{portNumber}/")
             };
-            var json = JsonConvert.SerializeObject(coefsData);
+            var json = JsonSerializer.Serialize(coefsData, CoefsDataJsonContext.Default.CoefsData);
             request.Content = new StringContent(json);
 
             return httpClient.SendAsync(request);
