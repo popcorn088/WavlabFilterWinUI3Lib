@@ -47,7 +47,7 @@ namespace WavlabFilterWinUI3Lib
         {
             double omega = 2 * Math.PI * normalizedFrequency;
             double sum = numCoefs[0];
-            for (int i = 0; i < numCoefs.Length; i++)
+            for (int i = 1; i < numCoefs.Length; i++)
             {
                 sum += 2 * numCoefs[i] * Math.Sin(i * omega);
             }

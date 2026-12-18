@@ -1,15 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net6.0;net7.0;net8.0;net9.0</TargetFrameworks>
+    <TargetFrameworks>net6.0;net7.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <RootNamespace>WavlabFilterWinUI3Lib</RootNamespace>
     <RuntimeIdentifiers>win-x86;win-x64</RuntimeIdentifiers>
 	  <UseWinUI>true</UseWinUI>
 	  <PlatformTarget>AnyCPU</PlatformTarget>
 	  <Platforms>AnyCPU;ARM64;x64;x86</Platforms>
 	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-	  <Version>1.1.1</Version>
+	  <Version>1.1.2</Version>
+	  <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
   </PropertyGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'">
     <PackageReference Include="System.Text.Json" Version="11.0.1" />
   </ItemGroup>
+	<Target Name="CopyNuGetPackage" AfterTargets="Pack">
+		<Copy SourceFiles="$(PackageOutputPath)\$(PackageId).$(PackageVersion).nupkg" DestinationFolder="$(MSBuildProjectDirectory)\..\..\NuGet" SkipUnchangedFiles="true" />
+	</Target>
 </Project>
