@@ -7,7 +7,7 @@
 	  <PlatformTarget>AnyCPU</PlatformTarget>
 	  <Platforms>AnyCPU;ARM64;x64;x86</Platforms>
 	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-	  <Version>1.1.2</Version>
+	  <Version>1.2.0</Version>
 	  <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'">

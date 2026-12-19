@@ -6,7 +6,7 @@ namespace WavlabFilterWinUI3Lib
     {
         ObservableCollection<double> NumCoefs { get; }
         ObservableCollection<double> DenCoefs { get; }
-        int Delay { get; }
+        double Delay { get; }
         int Length { get; }
     }
 }
